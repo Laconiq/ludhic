@@ -1,6 +1,6 @@
 # Ludhic - Portfolio Jeux Étudiants Master HIC
 
-Portfolio interactif des projets de jeux vidéo créés par les étudiants du Master Humanités et Industries Créatives (HIC). Anciennement MAJIC.
+Portfolio interactif des projets de jeux vidéo créés par les étudiants du Master Humanités et Industries Créatives (HIC). Anciennement MAJE.
 
 ## Démarrage Rapide
 
