@@ -24,7 +24,7 @@ export default function FAQ() {
 
   return (
     <section id="faq" class="py-20 px-4 bg-[var(--bg-primary)]">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-7xl mx-auto px-4">
         <div class="text-center mb-16">
           <h2 class="text-4xl md:text-5xl font-gaming foil-effect mb-4">
             FAQ

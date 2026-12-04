@@ -188,7 +188,7 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
 
   return (
     <div class="sticky top-16 z-50 mb-8">
-      <div class="max-w-screen-2xl mx-auto px-4">
+      <div class="max-w-7xl mx-auto px-4">
         <div class="bg-gradient-to-r from-[var(--bg-secondary)]/95 via-[var(--bg-primary)]/95 to-[var(--bg-secondary)]/95 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-[var(--border-primary)]">
           <div class="hidden lg:flex gap-4 items-center justify-between">
             <div class="flex-1 max-w-md w-full">{searchField}</div>
