@@ -158,7 +158,7 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
         class="bg-[var(--bg-tertiary)] border border-[var(--border-primary)] text-[var(--text-primary)] font-['Inter',sans-serif] transition-all duration-300 focus:border-[var(--primary-blue)] focus:shadow-[0_0_15px_rgba(49,70,128,0.3)] focus:bg-[var(--bg-secondary)] placeholder:text-[var(--text-primary)] placeholder:opacity-70 w-full pl-12 pr-4 py-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
       />
       <svg
-        class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
+        class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"

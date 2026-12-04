@@ -104,7 +104,7 @@ export default function Modal({ isOpen, onClose, titleId, title, closeLabel, chi
         </div>
 
         <div class="p-6 overflow-y-auto max-h-[calc(90vh-140px)]" style={{ overscrollBehavior: 'contain' }}>
-          <div class="prose prose-invert prose-cyan max-w-none text-white/80 space-y-6">
+          <div class="text-white/80 space-y-6">
             {children}
           </div>
         </div>

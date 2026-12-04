@@ -47,7 +47,7 @@ export default function FAQ() {
                   <h3 class="text-lg md:text-xl font-gaming text-white pr-4">
                     {item.question}
                   </h3>
-                  <div class={`transform transition-transform duration-300 flex-shrink-0 ${openIndex === index ? 'rotate-180' : ''}`}>
+                  <div class={`transition-transform duration-300 flex-shrink-0 ${openIndex === index ? 'rotate-180' : ''}`}>
                     <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width={2} d="M19 9l-7 7-7-7" />
                     </svg>

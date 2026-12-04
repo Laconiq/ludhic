@@ -204,16 +204,3 @@ p {
     linear-gradient(90deg, rgba(45, 66, 126, 0.2) 1px, transparent 1px);
   background-size: 10px 10px;
 }
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.25s;
-  animation-timing-function: ease-in-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-}

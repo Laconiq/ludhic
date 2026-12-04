@@ -23,7 +23,7 @@ export default function GameCard({ game, mainImage, logoImage, priority = false,
   return (
     <a
       href={gamePath(title)}
-      class="gaming-card cursor-pointer h-full flex flex-col overflow-hidden block"
+      class="gaming-card cursor-pointer h-full flex flex-col overflow-hidden"
     >
       <div class="relative w-full h-48 flex-shrink-0">
         <img

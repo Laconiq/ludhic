@@ -99,7 +99,7 @@ export default function ImageCarousel({ images, title }: ImageCarouselProps) {
             onClick={() => step(-1)}
             disabled={isTransitioning}
             aria-label="Image précédente"
-            class="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-black/70 backdrop-blur-sm text-white hover:bg-black/90 hover:text-cyan-300 transition-all duration-200 disabled:opacity-50 cursor-pointer"
+            class="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/70 backdrop-blur-sm text-white hover:bg-black/90 hover:text-cyan-300 transition-all duration-200 disabled:opacity-50 cursor-pointer"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width={2} d="M15 19l-7-7 7-7" />
@@ -109,7 +109,7 @@ export default function ImageCarousel({ images, title }: ImageCarouselProps) {
             onClick={() => step(1)}
             disabled={isTransitioning}
             aria-label="Image suivante"
-            class="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-black/70 backdrop-blur-sm text-white hover:bg-black/90 hover:text-cyan-300 transition-all duration-200 disabled:opacity-50 cursor-pointer"
+            class="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/70 backdrop-blur-sm text-white hover:bg-black/90 hover:text-cyan-300 transition-all duration-200 disabled:opacity-50 cursor-pointer"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width={2} d="M9 5l7 7-7 7" />
@@ -118,7 +118,7 @@ export default function ImageCarousel({ images, title }: ImageCarouselProps) {
 
           {/* Pastilles de 12px, mais zone cliquable de 24px : le minimum
               recommandé pour une cible tactile (WCAG 2.5.8). */}
-          <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex">
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex">
             {images.map((image, index) => (
               <button
                 key={image.src}
