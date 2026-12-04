@@ -1,7 +1,5 @@
-# Modèle de déploiement Dokploy — image GHCR + webhook.
-# Remplacer ludhic par le nom de l'image (ex. mon-api). Poser le secret
-# DOKPLOY_REFRESH_TOKEN sur le repo. L'app Dokploy doit être en source Docker +
-# Auto Deploy activé (cf. SKILL.md).
+# Déploiement Dokploy — image GHCR + webhook. Seul secret : DOKPLOY_REFRESH_TOKEN
+# sur le repo. L'app Dokploy est en source Docker, Auto Deploy activé.
 name: "Build & deploy ludhic"
 
 on:
