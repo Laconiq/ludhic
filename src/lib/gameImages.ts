@@ -1,13 +1,7 @@
 import { getImage } from 'astro:assets';
 import { getMainImageUrl, getLogoUrl } from '@/lib/images';
 import { resolveGameImage } from '@/lib/assetImages';
-import type { GameData } from '@/types/game';
-import type { ResolvedImage } from '@/components/GameCardIsland';
-
-export interface GameWithImages extends GameData {
-  mainImage: ResolvedImage;
-  logoImage: ResolvedImage;
-}
+import type { GameData, GameWithImages } from '@/types/game';
 
 /**
  * Précalcule au build les URL optimisées (main + logo) pour une liste de

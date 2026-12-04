@@ -30,3 +30,15 @@ export interface GameData {
   credits: Credit[];
   featured: boolean;
 }
+
+/** Image déjà traitée par astro:assets, prête à passer en props à un îlot. */
+export interface ResolvedImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
+export interface GameWithImages extends GameData {
+  mainImage: ResolvedImage;
+  logoImage: ResolvedImage;
+}

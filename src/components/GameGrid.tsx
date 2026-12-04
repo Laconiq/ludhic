@@ -2,28 +2,22 @@ import { useEffect, useState } from 'preact/hooks';
 import GameCard from './GameCardIsland';
 import GamingButton from './GamingButtonIsland';
 import FilterBar from './FilterBar';
-import { type GameFilters, filterGames } from '@/lib/filters';
+import { type GameFilters, EMPTY_FILTERS, filterGames, hasActiveFilters as hasActive } from '@/lib/filters';
 import { FEATURED_YEAR } from '@/constants/site';
 import { isValidGenre } from '@/lib/genres';
-import type { GameWithImages } from '@/lib/gameImages';
+import type { GameWithImages } from '@/types/game';
 
 interface GameGridProps {
   games: GameWithImages[];
-  initialGenre?: string;
-  initialYear?: number | null;
   /** Affiche tout le catalogue d'emblée, sans passer par « voir le portfolio complet ». */
   showAllByDefault?: boolean;
   /** h1 sur /games/, dont c'est le titre de page ; h2 sous le Hero de l'accueil. */
   headingLevel?: 'h1' | 'h2';
 }
 
-export default function GameGrid({ games, initialGenre = '', initialYear = null, showAllByDefault = false, headingLevel = 'h2' }: GameGridProps) {
+export default function GameGrid({ games, showAllByDefault = false, headingLevel = 'h2' }: GameGridProps) {
   const Heading = headingLevel;
-  const [filters, setFilters] = useState<GameFilters>({
-    searchTerm: '',
-    selectedGenre: initialGenre,
-    selectedYear: initialYear ?? null,
-  });
+  const [filters, setFilters] = useState<GameFilters>(EMPTY_FILTERS);
   const [showAllGames, setShowAllGames] = useState(showAllByDefault);
 
   // Les badges de genre des pages jeu pointent vers `/games/?genre=<genre>`.
@@ -37,7 +31,7 @@ export default function GameGrid({ games, initialGenre = '', initialYear = null,
     }
   }, []);
 
-  const filteredGames = filterGames(games, filters) as GameWithImages[];
+  const filteredGames = filterGames(games, filters);
 
   const sortedGames = [...filteredGames].sort((a, b) => {
     if (a.year !== b.year) {
@@ -47,7 +41,7 @@ export default function GameGrid({ games, initialGenre = '', initialYear = null,
   });
 
   const featuredGames = sortedGames.filter((game) => game.year === FEATURED_YEAR);
-  const hasActiveFilters = Boolean(filters.searchTerm || filters.selectedGenre || filters.selectedYear !== null);
+  const hasActiveFilters = hasActive(filters);
 
   const gamesToDisplay = (showAllGames || hasActiveFilters) ? sortedGames : featuredGames;
 
@@ -81,7 +75,7 @@ export default function GameGrid({ games, initialGenre = '', initialYear = null,
                 Aucun jeu ne correspond à vos critères de recherche
               </p>
               <GamingButton
-                onClick={() => setFilters({ searchTerm: '', selectedGenre: '', selectedYear: null })}
+                onClick={() => setFilters(EMPTY_FILTERS)}
                 size="md"
               >
                 RESET FILTRES

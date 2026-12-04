@@ -1,13 +1,7 @@
 import { gamePath } from '@/lib/urls';
 import GenreBadgeIsland from './GenreBadgeIsland';
 import { CARD_MAX_VISIBLE_GENRES, cardDescription } from '@/lib/ui';
-import type { GameData } from '@/types/game';
-
-export interface ResolvedImage {
-  src: string;
-  width: number;
-  height: number;
-}
+import type { GameData, ResolvedImage } from '@/types/game';
 
 interface GameCardProps {
   game: GameData;

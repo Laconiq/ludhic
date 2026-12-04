@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { ALL_GENRES } from '@/lib/genres';
 import type { GameData } from '@/types/game';
-import { type GameFilters, getAvailableYears } from '@/lib/filters';
+import { type GameFilters, EMPTY_FILTERS, getAvailableYears, hasActiveFilters as hasActive } from '@/lib/filters';
 import GamingButton from './GamingButtonIsland';
 import { scrollToSection } from '@/lib/scroll';
 
@@ -12,19 +12,19 @@ interface FilterBarProps {
   filteredCount: number;
 }
 
-interface DropdownFilterProps {
+interface DropdownFilterProps<T extends string | number> {
   label: string;
-  value: string | number | null;
-  options: readonly (string | number)[];
+  value: T | null;
+  options: readonly T[];
   isOpen: boolean;
   onToggle: () => void;
-  onSelect: (value: string | number | null) => void;
+  onSelect: (value: T | null) => void;
   resetLabel: string;
   size: 'sm' | 'md';
   dropdownWidth: string;
 }
 
-function DropdownFilter({ label, value, options, isOpen, onToggle, onSelect, resetLabel, size, dropdownWidth }: DropdownFilterProps) {
+function DropdownFilter<T extends string | number>({ label, value, options, isOpen, onToggle, onSelect, resetLabel, size, dropdownWidth }: DropdownFilterProps<T>) {
   const isMd = size === 'md';
 
   return (
@@ -85,22 +85,18 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
 
   const availableYears = getAvailableYears(games);
 
-  const updateFilters = (newSearchTerm: string, newGenre: string, newYear: number | null) => {
-    onFiltersChange({
-      searchTerm: newSearchTerm,
-      selectedGenre: newGenre,
-      selectedYear: newYear,
-    });
+  const updateFilters = (changes: Partial<GameFilters>) => {
+    onFiltersChange({ ...currentFilters, ...changes });
   };
 
   const resetFilters = () => {
-    updateFilters('', '', null);
+    onFiltersChange(EMPTY_FILTERS);
     setIsGenreOpen(false);
     setIsYearOpen(false);
     scrollToSection('games');
   };
 
-  const hasActiveFilters = Boolean(searchTerm || selectedGenre || selectedYear !== null);
+  const hasActiveFilters = hasActive(currentFilters);
 
   const handleGenreToggle = () => {
     setIsGenreOpen((prev) => !prev);
@@ -112,14 +108,14 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
     setIsGenreOpen(false);
   };
 
-  const handleGenreSelect = (value: string | number | null) => {
-    updateFilters(searchTerm, (value as string) ?? '', selectedYear);
+  const handleGenreSelect = (genre: string | null) => {
+    updateFilters({ selectedGenre: genre ?? '' });
     setIsGenreOpen(false);
     scrollToSection('games');
   };
 
-  const handleYearSelect = (value: string | number | null) => {
-    updateFilters(searchTerm, selectedGenre, value as number | null);
+  const handleYearSelect = (year: number | null) => {
+    updateFilters({ selectedYear: year });
     setIsYearOpen(false);
     scrollToSection('games');
   };
@@ -157,7 +153,7 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
         type="text"
         placeholder="Rechercher un jeu, genre, personne..."
         value={searchTerm}
-        onInput={(e) => updateFilters((e.target as HTMLInputElement).value, selectedGenre, selectedYear)}
+        onInput={(e) => updateFilters({ searchTerm: e.currentTarget.value })}
         aria-label="Rechercher un jeu, genre ou personne"
         class="bg-[var(--bg-tertiary)] border border-[var(--border-primary)] text-[var(--text-primary)] font-['Inter',sans-serif] transition-all duration-300 focus:border-[var(--primary-blue)] focus:shadow-[0_0_15px_rgba(49,70,128,0.3)] focus:bg-[var(--bg-secondary)] placeholder:text-[var(--text-primary)] placeholder:opacity-70 w-full pl-12 pr-4 py-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
       />
@@ -171,6 +167,12 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
     </div>
+  );
+
+  const count = (
+    <>
+      <span class="text-cyan-300">{filteredCount}</span> jeu{filteredCount !== 1 ? 'x' : ''}
+    </>
   );
 
   const resetButton = (textSize: string) =>
@@ -194,9 +196,7 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
             <div class="flex gap-4 items-center">{dropdowns('md')}</div>
 
             <div class="flex items-center gap-4">
-              <div class="text-white/80 font-gaming text-sm">
-                <span class="text-cyan-300">{filteredCount}</span> jeu{filteredCount !== 1 ? 'x' : ''}
-              </div>
+              <div class="text-white/80 font-gaming text-sm">{count}</div>
               {resetButton('text-sm')}
             </div>
           </div>
@@ -205,9 +205,7 @@ export default function FilterBar({ games, onFiltersChange, currentFilters, filt
             {searchField}
             <div class="flex items-center justify-center gap-3">
               {dropdowns('sm')}
-              <div class="text-white/80 font-gaming text-xs whitespace-nowrap">
-                <span class="text-cyan-300">{filteredCount}</span> jeu{filteredCount !== 1 ? 'x' : ''}
-              </div>
+              <div class="text-white/80 font-gaming text-xs whitespace-nowrap">{count}</div>
               {resetButton('text-xs')}
             </div>
           </div>

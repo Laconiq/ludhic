@@ -6,7 +6,13 @@ export interface GameFilters {
   selectedYear: number | null;
 }
 
-export function filterGames(games: GameData[], filters: GameFilters): GameData[] {
+export const EMPTY_FILTERS: GameFilters = { searchTerm: '', selectedGenre: '', selectedYear: null };
+
+export function hasActiveFilters(filters: GameFilters): boolean {
+  return Boolean(filters.searchTerm || filters.selectedGenre || filters.selectedYear !== null);
+}
+
+export function filterGames<T extends GameData>(games: T[], filters: GameFilters): T[] {
   return games.filter((game) => {
     if (filters.searchTerm) {
       const searchLower = filters.searchTerm.toLowerCase();
