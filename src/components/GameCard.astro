@@ -4,6 +4,7 @@ import { getMainImageUrl, getLogoUrl } from '@/lib/images';
 import { resolveGameImage } from '@/lib/assetImages';
 import { gamePath } from '@/lib/urls';
 import GenreBadge from '@/components/GenreBadge.astro';
+import { CARD_MAX_VISIBLE_GENRES, cardDescription } from '@/lib/ui';
 import type { GameData } from '@/types/game';
 
 interface Props {
@@ -12,9 +13,6 @@ interface Props {
   /** Un niveau sous le titre de la section : h3 sous un h2, h2 sous un h1. */
   headingLevel?: 'h2' | 'h3';
 }
-
-const DESCRIPTION_MAX_LENGTH = 140;
-const MAX_VISIBLE_GENRES = 3;
 
 const { game, priority = false, headingLevel: Heading = 'h3' } = Astro.props;
 const { title, longDescription, genres, contentFolder, year } = game;
@@ -57,18 +55,16 @@ const logoImage = resolveGameImage(getLogoUrl(contentFolder));
     </Heading>
 
     <div class="flex flex-wrap gap-2 mb-3 flex-shrink-0">
-      {genres.slice(0, MAX_VISIBLE_GENRES).map((genre) => (
+      {genres.slice(0, CARD_MAX_VISIBLE_GENRES).map((genre) => (
         <GenreBadge genre={genre} variant="card" />
       ))}
-      {genres.length > MAX_VISIBLE_GENRES && (
-        <GenreBadge genre={`+${genres.length - MAX_VISIBLE_GENRES}`} variant="card" showHash={false} />
+      {genres.length > CARD_MAX_VISIBLE_GENRES && (
+        <GenreBadge genre={`+${genres.length - CARD_MAX_VISIBLE_GENRES}`} variant="card" showHash={false} />
       )}
     </div>
 
     <p class="text-white/85 text-sm flex-grow">
-      {longDescription.length > DESCRIPTION_MAX_LENGTH
-        ? longDescription.slice(0, DESCRIPTION_MAX_LENGTH) + '...'
-        : longDescription}
+      {cardDescription(longDescription)}
     </p>
   </div>
 </a>

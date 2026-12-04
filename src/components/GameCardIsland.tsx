@@ -1,9 +1,7 @@
 import { gamePath } from '@/lib/urls';
 import GenreBadgeIsland from './GenreBadgeIsland';
+import { CARD_MAX_VISIBLE_GENRES, cardDescription } from '@/lib/ui';
 import type { GameData } from '@/types/game';
-
-const DESCRIPTION_MAX_LENGTH = 140;
-const MAX_VISIBLE_GENRES = 3;
 
 export interface ResolvedImage {
   src: string;
@@ -65,18 +63,16 @@ export default function GameCard({ game, mainImage, logoImage, priority = false,
         </Heading>
 
         <div class="flex flex-wrap gap-2 mb-3 flex-shrink-0">
-          {genres.slice(0, MAX_VISIBLE_GENRES).map((genre) => (
-            <GenreBadgeIsland key={genre} genre={genre} variant="card" />
+          {genres.slice(0, CARD_MAX_VISIBLE_GENRES).map((genre) => (
+            <GenreBadgeIsland key={genre} genre={genre} />
           ))}
-          {genres.length > MAX_VISIBLE_GENRES && (
-            <GenreBadgeIsland genre={`+${genres.length - MAX_VISIBLE_GENRES}`} variant="card" showHash={false} />
+          {genres.length > CARD_MAX_VISIBLE_GENRES && (
+            <GenreBadgeIsland genre={`+${genres.length - CARD_MAX_VISIBLE_GENRES}`} showHash={false} />
           )}
         </div>
 
         <p class="text-white/85 text-sm flex-grow">
-          {longDescription.length > DESCRIPTION_MAX_LENGTH
-            ? longDescription.slice(0, DESCRIPTION_MAX_LENGTH) + '...'
-            : longDescription}
+          {cardDescription(longDescription)}
         </p>
       </div>
     </a>

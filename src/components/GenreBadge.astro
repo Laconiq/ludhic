@@ -1,4 +1,6 @@
 ---
+import { GENRE_BADGE_CARD_CLASS } from '@/lib/ui';
+
 interface Props {
   genre: string;
   variant: 'card' | 'detail';
@@ -14,7 +16,7 @@ const detailClass = `font-gaming bg-black/50 backdrop-blur-sm rounded-full borde
 ---
 
 {variant === 'card' ? (
-  <span class="bg-[var(--bg-tertiary)] border border-[var(--border-primary)] text-[var(--text-primary)] font-gaming font-medium text-[0.7rem] uppercase tracking-[0.05em] px-3 py-1 rounded-full">
+  <span class={GENRE_BADGE_CARD_CLASS}>
     {showHash ? '#' : ''}{genre}
   </span>
 ) : href ? (
