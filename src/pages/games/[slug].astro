@@ -14,43 +14,26 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd.astro';
 import { games } from '@/lib/games';
 import { createSlug } from '@/lib/slug';
+import { getRelatedGames } from '@/lib/relatedGames';
+import { truncateAtWord } from '@/lib/text';
 import { getGameMainImage, getGameScreenshots } from '@/lib/assetImages';
 import { getGameSchemaImages } from '@/lib/gameImages';
 import { createOgImage } from '@/lib/ogImage';
 import { createBreadcrumbSchema, createVideoGameSchema } from '@/lib/schemas';
-import type { GameData } from '@/types/game';
 import { HOME_PATH, GAMES_PATH, gamePath, yearPath, absoluteUrl } from '@/lib/urls';
+import type { GameData } from '@/types/game';
 
 export async function getStaticPaths() {
-  return games.map((game) => ({ params: { slug: createSlug(game.title) } }));
+  return games.map((game) => ({ params: { slug: createSlug(game.title) }, props: { game } }));
 }
 
-const { slug } = Astro.params;
-const game = games.find((g) => createSlug(g.title) === slug)!;
-
-function getRelatedGames(target: GameData, limit = 4): GameData[] {
-  const others = games.filter((g) => g.id !== target.id);
-  const scored = others.map((g) => {
-    let score = 0;
-    const common = g.genres.filter((genre) => target.genres.includes(genre));
-    score += common.length * 3;
-    if (g.year === target.year) score += 1;
-    return { game: g, score };
-  });
-  scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, limit).map((s) => s.game);
+interface Props {
+  game: GameData;
 }
 
-const relatedGames = getRelatedGames(game);
+const { game } = Astro.props;
 
-// Meta description : sauts de ligne aplatis, coupe sur une frontière de mot
-// plutôt qu'en plein milieu (« prenant pla... »).
-function truncateAtWord(raw: string, max: number): string {
-  const text = raw.replace(/\s+/g, ' ').trim();
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.]+$/, '')}…`;
-}
+const relatedGames = getRelatedGames(game, games);
 
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'Accueil', url: absoluteUrl(HOME_PATH) },
