@@ -8,37 +8,31 @@ import JsonLd from '@/components/JsonLd.astro';
 import { games } from '@/lib/games';
 import { HOME_PATH, GAMES_PATH, yearPath, absoluteUrl } from '@/lib/urls';
 import { createBreadcrumbSchema, createItemListSchema } from '@/lib/schemas';
-import { getMainImageUrl, getLogoUrl } from '@/lib/images';
-import { resolveGameImage } from '@/lib/assetImages';
+import { getGameLogo, getGameMainImage } from '@/lib/assetImages';
 import { createOgImage } from '@/lib/ogImage';
-
-function getGamesOfYear(year: number) {
-  return games.filter((game) => game.year === year);
-}
+import { getAvailableYears } from '@/lib/filters';
 
 export async function getStaticPaths() {
-  const years = Array.from(new Set(games.map((game) => game.year)));
-  return years.map((year) => ({ params: { year: year.toString() } }));
+  return getAvailableYears(games).map((year) => ({ params: { year: year.toString() } }));
 }
 
-const { year: yearParam } = Astro.params;
-const year = parseInt(yearParam!, 10);
-const gamesOfYear = getGamesOfYear(year);
+const year = parseInt(Astro.params.year!, 10);
+const gamesOfYear = games.filter((game) => game.year === year);
 
 const backgroundImages = await Promise.all(
-  gamesOfYear.map((game) => getImage({ src: resolveGameImage(getMainImageUrl(game.contentFolder)), width: 320, quality: 50, format: 'webp' }))
+  gamesOfYear.map((game) => getImage({ src: getGameMainImage(game.contentFolder), width: 320, quality: 50, format: 'webp' }))
 );
 // Hauteur seule : la contrainte CSS dominante (h-12 / md:h-20) est la
 // hauteur ; forcer les deux dimensions distordrait les logos dont le ratio
 // source ne colle pas à 100:40 (cf. GameHero pour le même correctif).
 const logoImages = await Promise.all(
-  gamesOfYear.map((game) => getImage({ src: resolveGameImage(getLogoUrl(game.contentFolder)), height: 80, format: 'webp' }))
+  gamesOfYear.map((game) => getImage({ src: getGameLogo(game.contentFolder), height: 80, format: 'webp' }))
 );
 
 // Aperçu de partage : la capture principale du premier jeu de l'année (les
 // vignettes de fond ci-dessus, 320px en qualité 50, sont trop petites).
 const ogImage = await createOgImage(
-  resolveGameImage(getMainImageUrl(gamesOfYear[0].contentFolder)),
+  getGameMainImage(gamesOfYear[0].contentFolder),
   `${gamesOfYear[0].title}, un des jeux étudiants de ${year}`
 );
 
@@ -68,10 +62,10 @@ const itemListSchema = createItemListSchema(gamesOfYear, { name: `Jeux étudiant
     <main class="flex flex-col w-full">
     <section class="relative w-full py-16 md:py-24 bg-[var(--bg-primary)] mb-0 overflow-hidden">
       <div class="absolute inset-0 w-full h-full flex">
-        {gamesOfYear.map((_game, index) => (
+        {backgroundImages.map((image, index) => (
           <div class="relative flex-1 h-full min-w-0">
             <img
-              src={backgroundImages[index].src}
+              src={image.src}
               alt=""
               aria-hidden="true"
               class="absolute inset-0 object-cover w-full h-full blur-sm opacity-70"

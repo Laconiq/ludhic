@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getMainImageUrl, getLogoUrl } from '@/lib/images';
-import { resolveGameImage } from '@/lib/assetImages';
+import { getGameLogo, getGameMainImage } from '@/lib/assetImages';
 import { gamePath } from '@/lib/urls';
 import GenreBadge from '@/components/GenreBadge.astro';
 import { CARD_MAX_VISIBLE_GENRES, cardDescription } from '@/lib/ui';
@@ -16,8 +15,8 @@ interface Props {
 
 const { game, priority = false, headingLevel: Heading = 'h3' } = Astro.props;
 const { title, longDescription, genres, contentFolder, year } = game;
-const mainImage = resolveGameImage(getMainImageUrl(contentFolder));
-const logoImage = resolveGameImage(getLogoUrl(contentFolder));
+const mainImage = getGameMainImage(contentFolder);
+const logoImage = getGameLogo(contentFolder);
 ---
 
 <a

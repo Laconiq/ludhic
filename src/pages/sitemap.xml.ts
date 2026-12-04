@@ -1,10 +1,8 @@
 import type { APIRoute } from 'astro';
-import { getImage } from 'astro:assets';
 import { games } from '@/lib/games';
 import { HOME_PATH, GAMES_PATH, gamePath, yearPath, absoluteUrl } from '@/lib/urls';
 import { getAvailableYears } from '@/lib/filters';
-import { getMainImageUrl, getLogoUrl } from '@/lib/images';
-import { resolveGameImage } from '@/lib/assetImages';
+import { getGameSchemaImages } from '@/lib/gameImages';
 
 function urlEntry(loc: string, changefreq: string, priority: number, images?: string[]) {
   const imageTags = (images ?? [])
@@ -20,14 +18,8 @@ export const GET: APIRoute = async () => {
       // un fichier réel une fois construites : les images sont traitées par
       // astro:assets et servies sous /_astro/. Il faut résoudre les vraies
       // URL, pas reconstruire le chemin source.
-      const [main, logo] = await Promise.all([
-        getImage({ src: resolveGameImage(getMainImageUrl(game.contentFolder)), width: 1200, format: 'webp' }),
-        getImage({ src: resolveGameImage(getLogoUrl(game.contentFolder)), width: 512, format: 'webp' }),
-      ]);
-      return urlEntry(absoluteUrl(gamePath(game.title)), 'monthly', 0.9, [
-        absoluteUrl(main.src),
-        absoluteUrl(logo.src),
-      ]);
+      const { main, logo } = await getGameSchemaImages(game);
+      return urlEntry(absoluteUrl(gamePath(game.title)), 'monthly', 0.9, [main, logo]);
     })
   );
 

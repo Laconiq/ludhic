@@ -14,8 +14,8 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd.astro';
 import { games } from '@/lib/games';
 import { createSlug } from '@/lib/slug';
-import { getAllImageUrls, getMainImageUrl, getLogoUrl } from '@/lib/images';
-import { resolveGameImage } from '@/lib/assetImages';
+import { getGameMainImage, getGameScreenshots } from '@/lib/assetImages';
+import { getGameSchemaImages } from '@/lib/gameImages';
 import { createOgImage } from '@/lib/ogImage';
 import { createBreadcrumbSchema, createVideoGameSchema } from '@/lib/schemas';
 import type { GameData } from '@/types/game';
@@ -62,12 +62,13 @@ const breadcrumbSchema = createBreadcrumbSchema([
 // résolues au build, via le service d'images d'Astro. Les chemins de
 // convention (`/games/<slug>/1.webp`) ne pointent vers aucun fichier réel
 // une fois le site construit : toute URL exposée doit passer par `getImage()`.
-const allImagePaths = getAllImageUrls(game.contentFolder, game.imageCount);
+const mainImage = getGameMainImage(game.contentFolder);
+
 const carouselImages = await Promise.all(
-  allImagePaths.map(async (path) => {
+  getGameScreenshots(game.contentFolder, game.imageCount).map(async (screenshot) => {
     // srcset : le carrousel occupe ~380px de large sur mobile, 768px au plus
     // sur desktop ; servir 1080px partout gaspillait ~70 Ko par capture.
-    const optimized = await getImage({ src: resolveGameImage(path), width: 1080, widths: [640, 828, 1080], format: 'webp' });
+    const optimized = await getImage({ src: screenshot, width: 1080, widths: [640, 828, 1080], format: 'webp' });
     return {
       src: optimized.src,
       srcSet: optimized.srcSet.attribute,
@@ -77,14 +78,11 @@ const carouselImages = await Promise.all(
   })
 );
 
-const posterImage = await getImage({ src: resolveGameImage(getMainImageUrl(game.contentFolder)), width: 1080, quality: 50, format: 'webp' });
-const schemaImage = await getImage({ src: resolveGameImage(getMainImageUrl(game.contentFolder)), width: 1200, format: 'webp' });
-const ogImage = await createOgImage(resolveGameImage(getMainImageUrl(game.contentFolder)), `${game.title}, capture du jeu`);
-const schemaLogo = await getImage({ src: resolveGameImage(getLogoUrl(game.contentFolder)), width: 512, format: 'webp' });
+const posterImage = await getImage({ src: mainImage, width: 1080, quality: 50, format: 'webp' });
+const ogImage = await createOgImage(mainImage, `${game.title}, capture du jeu`);
 
 const gameSchema = createVideoGameSchema(game, {
-  main: absoluteUrl(schemaImage.src),
-  logo: absoluteUrl(schemaLogo.src),
+  ...(await getGameSchemaImages(game)),
   screenshots: carouselImages.map((img) => absoluteUrl(img.src)),
 });
 ---

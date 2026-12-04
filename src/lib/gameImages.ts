@@ -1,6 +1,6 @@
 import { getImage } from 'astro:assets';
-import { getMainImageUrl, getLogoUrl } from '@/lib/images';
-import { resolveGameImage } from '@/lib/assetImages';
+import { getGameLogo, getGameMainImage } from '@/lib/assetImages';
+import { absoluteUrl } from '@/lib/urls';
 import type { GameData, GameWithImages } from '@/types/game';
 
 /**
@@ -12,11 +12,11 @@ export async function withResolvedImages(games: GameData[]): Promise<GameWithIma
   return Promise.all(
     games.map(async (game) => {
       const [main, logo] = await Promise.all([
-        getImage({ src: resolveGameImage(getMainImageUrl(game.contentFolder)), width: 640, format: 'webp' }),
+        getImage({ src: getGameMainImage(game.contentFolder), width: 640, format: 'webp' }),
         // Hauteur seule : la contrainte CSS dominante du badge (GameCardIsland)
         // est `h-8`/`max-h-full`. Forcer width+height distordrait les logos
         // dont le ratio source ne colle pas à 64:32.
-        getImage({ src: resolveGameImage(getLogoUrl(game.contentFolder)), height: 32, format: 'webp' }),
+        getImage({ src: getGameLogo(game.contentFolder), height: 32, format: 'webp' }),
       ]);
       return {
         ...game,
@@ -25,4 +25,17 @@ export async function withResolvedImages(games: GameData[]): Promise<GameWithIma
       };
     })
   );
+}
+
+/**
+ * URL absolues de la capture principale et du logo, telles que publiées dans
+ * le JSON-LD de la fiche jeu et dans le sitemap : les deux doivent annoncer
+ * exactement les mêmes fichiers.
+ */
+export async function getGameSchemaImages(game: GameData): Promise<{ main: string; logo: string }> {
+  const [main, logo] = await Promise.all([
+    getImage({ src: getGameMainImage(game.contentFolder), width: 1200, format: 'webp' }),
+    getImage({ src: getGameLogo(game.contentFolder), width: 512, format: 'webp' }),
+  ]);
+  return { main: absoluteUrl(main.src), logo: absoluteUrl(logo.src) };
 }
