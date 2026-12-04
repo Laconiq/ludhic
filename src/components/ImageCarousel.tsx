@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'preact/hooks';
 
 const CAROUSEL_INTERVAL_MS = 4000;
+// Doit suivre le `duration-500` de la piste.
+const TRANSITION_MS = 500;
 
 interface CarouselImage {
   src: string;
@@ -32,38 +34,22 @@ export default function ImageCarousel({ images, title }: ImageCarouselProps) {
     return () => clearInterval(interval);
   }, [imageCount, isHovered]);
 
-  const changeImage = (direction: 'prev' | 'next') => {
-    if (isTransitioningRef.current) return;
+  const goToImage = (index: number) => {
+    if (isTransitioningRef.current || index === currentImageIndex) return;
 
+    // Le ref verrouille tout de suite (deux clics avant le prochain rendu),
+    // l'état désactive les boutons le temps de la transition CSS.
     isTransitioningRef.current = true;
     setIsTransitioning(true);
-    setCurrentImageIndex((prev) => {
-      if (direction === 'prev') {
-        return prev === 0 ? imageCount - 1 : prev - 1;
-      } else {
-        return (prev + 1) % imageCount;
-      }
-    });
+    setCurrentImageIndex(index);
 
     setTimeout(() => {
       isTransitioningRef.current = false;
       setIsTransitioning(false);
-    }, 500);
+    }, TRANSITION_MS);
   };
 
-  const goToImage = (index: number) => {
-    if (isTransitioningRef.current) return;
-    setCurrentImageIndex((prev) => {
-      if (index === prev) return prev;
-      isTransitioningRef.current = true;
-      setIsTransitioning(true);
-      setTimeout(() => {
-        isTransitioningRef.current = false;
-        setIsTransitioning(false);
-      }, 500);
-      return index;
-    });
-  };
+  const step = (delta: 1 | -1) => goToImage((currentImageIndex + delta + imageCount) % imageCount);
 
   return (
     <div class="mb-16">
@@ -110,7 +96,7 @@ export default function ImageCarousel({ images, title }: ImageCarouselProps) {
           )}
 
           <button
-            onClick={() => changeImage('prev')}
+            onClick={() => step(-1)}
             disabled={isTransitioning}
             aria-label="Image précédente"
             class="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-black/70 backdrop-blur-sm text-white hover:bg-black/90 hover:text-cyan-300 transition-all duration-200 disabled:opacity-50 cursor-pointer"
@@ -120,7 +106,7 @@ export default function ImageCarousel({ images, title }: ImageCarouselProps) {
             </svg>
           </button>
           <button
-            onClick={() => changeImage('next')}
+            onClick={() => step(1)}
             disabled={isTransitioning}
             aria-label="Image suivante"
             class="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-black/70 backdrop-blur-sm text-white hover:bg-black/90 hover:text-cyan-300 transition-all duration-200 disabled:opacity-50 cursor-pointer"
