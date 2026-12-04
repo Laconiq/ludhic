@@ -2,17 +2,17 @@
 node_modules/
 
 # Build output
-.next/
-out/
-build/
+dist/
+.astro/
 
 # Binary assets (images, videos, fonts)
 public/games/
 public/videos/
 public/fonts/
 public/images/
+src/assets/games/
+src/assets/images/
 
 # Generated files
 pnpm-lock.yaml
-next-env.d.ts
 *.tsbuildinfo
