@@ -12,7 +12,7 @@ import GameCredits from '@/components/GameCredits.astro';
 import RelatedGames from '@/components/RelatedGames.astro';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd.astro';
-import gamesData from '@/data/games.json';
+import { games } from '@/lib/games';
 import { createSlug } from '@/lib/slug';
 import { getAllImageUrls, getMainImageUrl, getLogoUrl } from '@/lib/images';
 import { resolveGameImage } from '@/lib/assetImages';
@@ -23,14 +23,14 @@ import type { GameData } from '@/types/game';
 import { HOME_PATH, GAMES_PATH, gamePath, yearPath, absoluteUrl } from '@/lib/urls';
 
 export async function getStaticPaths() {
-  return (gamesData as GameData[]).map((game) => ({ params: { slug: createSlug(game.title) } }));
+  return games.map((game) => ({ params: { slug: createSlug(game.title) } }));
 }
 
 const { slug } = Astro.params;
-const game = (gamesData as GameData[]).find((g) => createSlug(g.title) === slug)!;
+const game = games.find((g) => createSlug(g.title) === slug)!;
 
 function getRelatedGames(target: GameData, limit = 4): GameData[] {
-  const others = (gamesData as GameData[]).filter((g) => g.id !== target.id);
+  const others = games.filter((g) => g.id !== target.id);
   const scored = others.map((g) => {
     let score = 0;
     const common = g.genres.filter((genre) => target.genres.includes(genre));

@@ -7,19 +7,18 @@ import GameGrid from '@/components/GameGrid';
 import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
 import SEOSchema from '@/components/SEOSchema.astro';
-import gamesData from '@/data/games.json';
+import { games } from '@/lib/games';
 import { withResolvedImages } from '@/lib/gameImages';
-import type { GameData } from '@/types/game';
 
 const logo = await import('@/assets/images/logo.png');
 const navLogo = await getImage({ src: logo.default, width: 40, height: 40 });
 const heroLogo = await getImage({ src: logo.default, width: 128, height: 128 });
 
-const gamesWithImages = await withResolvedImages(gamesData as GameData[]);
+const gamesWithImages = await withResolvedImages(games);
 ---
 
 <BaseLayout>
-  <SEOSchema games={gamesData} />
+  <SEOSchema games={games} />
   <Navigation client:load logoSrc={navLogo.src} />
   <main>
     <Hero client:load logoSrc={heroLogo.src} />

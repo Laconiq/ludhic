@@ -5,19 +5,18 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import GameCard from '@/components/GameCard.astro';
 import JsonLd from '@/components/JsonLd.astro';
-import gamesData from '@/data/games.json';
+import { games } from '@/lib/games';
 import { HOME_PATH, GAMES_PATH, gamePath, yearPath, absoluteUrl } from '@/lib/urls';
 import { getMainImageUrl, getLogoUrl } from '@/lib/images';
 import { resolveGameImage } from '@/lib/assetImages';
 import { createOgImage } from '@/lib/ogImage';
-import type { GameData } from '@/types/game';
 
 function getGamesOfYear(year: number) {
-  return (gamesData as GameData[]).filter((game) => game.year === year);
+  return games.filter((game) => game.year === year);
 }
 
 export async function getStaticPaths() {
-  const years = Array.from(new Set((gamesData as GameData[]).map((game) => game.year)));
+  const years = Array.from(new Set(games.map((game) => game.year)));
   return years.map((year) => ({ params: { year: year.toString() } }));
 }
 

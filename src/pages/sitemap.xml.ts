@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';
-import gamesData from '@/data/games.json';
+import { games } from '@/lib/games';
 import { HOME_PATH, GAMES_PATH, gamePath, yearPath, absoluteUrl } from '@/lib/urls';
 import { SITE_URL } from '@/constants/site';
 import { getAvailableYears } from '@/lib/filters';
@@ -16,7 +16,7 @@ function urlEntry(loc: string, changefreq: string, priority: number, images?: st
 
 export const GET: APIRoute = async () => {
   const gameEntries = await Promise.all(
-    gamesData.map(async (game) => {
+    games.map(async (game) => {
       // Les URL de convention (`/games/<slug>/1.webp`) ne pointent plus vers
       // un fichier réel une fois construites : les images sont traitées par
       // astro:assets et servies sous /_astro/. Il faut résoudre les vraies
@@ -36,7 +36,7 @@ export const GET: APIRoute = async () => {
     urlEntry(absoluteUrl(HOME_PATH), 'weekly', 1),
     urlEntry(absoluteUrl(GAMES_PATH), 'weekly', 0.9),
     ...gameEntries,
-    ...getAvailableYears(gamesData).map((year) => urlEntry(absoluteUrl(yearPath(year)), 'monthly', 0.7)),
+    ...getAvailableYears(games).map((year) => urlEntry(absoluteUrl(yearPath(year)), 'monthly', 0.7)),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>`;

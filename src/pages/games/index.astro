@@ -5,15 +5,14 @@ import Navigation from '@/components/Navigation';
 import GameGrid from '@/components/GameGrid';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd.astro';
-import gamesData from '@/data/games.json';
+import { games } from '@/lib/games';
 import { HOME_PATH, GAMES_PATH, gamePath, absoluteUrl } from '@/lib/urls';
 import { withResolvedImages } from '@/lib/gameImages';
-import type { GameData } from '@/types/game';
 
 const logo = await import('@/assets/images/logo.png');
 const navLogo = await getImage({ src: logo.default, width: 40, height: 40 });
 
-const gamesWithImages = await withResolvedImages(gamesData as GameData[]);
+const gamesWithImages = await withResolvedImages(games);
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -28,8 +27,8 @@ const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Tous les jeux étudiants Ludhic',
-  numberOfItems: gamesData.length,
-  itemListElement: gamesData.map((game, index) => ({
+  numberOfItems: games.length,
+  itemListElement: games.map((game, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: game.title,
@@ -40,7 +39,7 @@ const itemListSchema = {
 
 <BaseLayout
   title="Tous les jeux étudiants"
-  description={`Explorez les ${gamesData.length} jeux vidéo créés par les étudiants du Master Humanités et Industries Créatives (HIC). Portfolio complet de créations interactives étudiantes.`}
+  description={`Explorez les ${games.length} jeux vidéo créés par les étudiants du Master Humanités et Industries Créatives (HIC). Portfolio complet de créations interactives étudiantes.`}
   keywords={['jeux étudiants', 'portfolio jeux vidéo', 'Master HIC', 'créations interactives', 'Ludhic', 'game design étudiant']}
   canonical={absoluteUrl(GAMES_PATH)}
 >
