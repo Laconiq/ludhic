@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
 
 // Configuration
 const GAMES_DIR = 'public/games';
@@ -23,13 +23,9 @@ if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 }
 
-// Fonction pour vérifier si un jeu a une vidéo
-function hasVideo(gameFolder) {
-  // Enlever le /games/ du début et garder seulement le nom du dossier
-  const cleanFolder = gameFolder.replace('/games/', '');
-  const videoPath = path.join(GAMES_DIR, cleanFolder, 'video.webm');
-  console.log(`🔍 Vérification: ${gameFolder} -> ${cleanFolder} -> ${videoPath} -> ${fs.existsSync(videoPath) ? 'EXISTE' : 'N\'EXISTE PAS'}`);
-  return fs.existsSync(videoPath);
+// `contentFolder` vaut `/games/<dossier>` : on n'en garde que le dossier.
+function getVideoPath(contentFolder) {
+  return path.join(GAMES_DIR, contentFolder.replace('/games/', ''), 'video.webm');
 }
 
 // Fonction pour obtenir la durée d'une vidéo
@@ -88,7 +84,7 @@ function main() {
   
   // Filtrer seulement les jeux qui ont une vidéo
   const gamesWithVideos = gamesData.filter(game => {
-    const hasVideoFile = hasVideo(game.contentFolder);
+    const hasVideoFile = fs.existsSync(getVideoPath(game.contentFolder));
     if (!hasVideoFile) {
       console.log(`⚠️  ${game.title}: Pas de vidéo trouvée`);
     }
@@ -104,8 +100,7 @@ function main() {
 
   // Préparer les données des vidéos
   const videos = gamesWithVideos.map(game => {
-    const cleanFolder = game.contentFolder.replace('/games/', '');
-    const videoPath = path.join(GAMES_DIR, cleanFolder, 'video.webm');
+    const videoPath = getVideoPath(game.contentFolder);
     const duration = getVideoDuration(videoPath);
     
     if (duration < CLIP_DURATION) {
