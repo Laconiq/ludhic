@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE_URL } from '@/constants/site';
+import { absoluteUrl } from '@/lib/urls';
 
 // Tout est explorable. En particulier /_astro/, qui sert les CSS, JS et
 // toutes les images traitées par astro:assets : le bloquer empêchait les
@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
   const body = `User-agent: *
 Allow: /
 
-Sitemap: ${SITE_URL}/sitemap.xml
+Sitemap: ${absoluteUrl('/sitemap.xml')}
 `;
 
   return new Response(body, { headers: { 'Content-Type': 'text/plain' } });

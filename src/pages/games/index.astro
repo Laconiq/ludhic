@@ -6,7 +6,8 @@ import GameGrid from '@/components/GameGrid';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd.astro';
 import { games } from '@/lib/games';
-import { HOME_PATH, GAMES_PATH, gamePath, absoluteUrl } from '@/lib/urls';
+import { HOME_PATH, GAMES_PATH, absoluteUrl } from '@/lib/urls';
+import { createBreadcrumbSchema, createItemListSchema } from '@/lib/schemas';
 import { withResolvedImages } from '@/lib/gameImages';
 
 const logo = await import('@/assets/images/logo.png');
@@ -14,27 +15,12 @@ const navLogo = await getImage({ src: logo.default, width: 40, height: 40 });
 
 const gamesWithImages = await withResolvedImages(games);
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: absoluteUrl(HOME_PATH) },
-    { '@type': 'ListItem', position: 2, name: 'Jeux', item: absoluteUrl(GAMES_PATH) },
-  ],
-};
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Accueil', url: absoluteUrl(HOME_PATH) },
+  { name: 'Jeux', url: absoluteUrl(GAMES_PATH) },
+]);
 
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Tous les jeux étudiants Ludhic',
-  numberOfItems: games.length,
-  itemListElement: games.map((game, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: game.title,
-    url: absoluteUrl(gamePath(game.title)),
-  })),
-};
+const itemListSchema = createItemListSchema(games, { name: 'Tous les jeux étudiants Ludhic' });
 ---
 
 <BaseLayout

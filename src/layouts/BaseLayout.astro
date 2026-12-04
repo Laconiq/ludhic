@@ -1,6 +1,5 @@
 ---
 import '@/styles/global.css';
-import { SITE_URL } from '@/constants/site';
 import type { OgImage } from '@/lib/ogImage';
 import { HOME_PATH, absoluteUrl } from '@/lib/urls';
 
@@ -33,7 +32,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title ? `${title} | Ludhic - Master HIC` : DEFAULT_TITLE;
-const ogImageUrl = ogImage.src.startsWith('http') ? ogImage.src : `${SITE_URL}${ogImage.src}`;
+const ogImageUrl = ogImage.src.startsWith('http') ? ogImage.src : absoluteUrl(ogImage.src);
 const twitterCard = ogImage.width / ogImage.height >= 1.5 ? 'summary_large_image' : 'summary';
 ---
 

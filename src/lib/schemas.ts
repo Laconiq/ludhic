@@ -1,7 +1,6 @@
-import { SITE_URL } from '@/constants/site';
 import { absoluteUrl, gamePath } from '@/lib/urls';
 import { getYoutubeEmbedUrl } from '@/lib/youtube';
-import type { JsonLdSchema } from '@/types/game';
+import type { GameData, JsonLdSchema } from '@/types/game';
 
 interface BreadcrumbItem {
   name: string;
@@ -21,20 +20,25 @@ export function createBreadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
-interface GameSchemaInput {
-  title: string;
-  longDescription: string;
-  contentFolder: string;
-  year: number;
-  genres: string[];
-  hasVideo: boolean;
-  youtubeUrl?: string;
-  customButton?: { enabled: boolean; link: string };
-  credits: Array<{
-    firstName: string;
-    lastName: string;
-    roles: string[];
-  }>;
+interface ItemListOptions {
+  name: string;
+  description?: string;
+}
+
+export function createItemListSchema(games: Array<{ title: string }>, { name, description }: ItemListOptions) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": name,
+    ...(description && { "description": description }),
+    "numberOfItems": games.length,
+    "itemListElement": games.map((game, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": game.title,
+      "url": absoluteUrl(gamePath(game.title))
+    }))
+  };
 }
 
 interface GameSchemaImages {
@@ -49,7 +53,7 @@ interface GameSchemaImages {
 // Les URL d'images sont résolues par l'appelant (astro:assets ne tourne
 // qu'au build/SSR) et passées ici déjà prêtes — cette fonction reste une
 // fonction pure, sans dépendance à Astro.
-export function createVideoGameSchema(game: GameSchemaInput, images: GameSchemaImages) {
+export function createVideoGameSchema(game: GameData, images: GameSchemaImages) {
   const schema: JsonLdSchema = {
     "@context": "https://schema.org",
     "@type": "VideoGame",
@@ -86,25 +90,22 @@ export function createVideoGameSchema(game: GameSchemaInput, images: GameSchemaI
   // La page externe du jeu (itch.io, Steam, site dédié) déjà affichée en
   // bouton sur la fiche : la déclarer en sameAs relie les deux pour les
   // moteurs.
-  if (game.customButton?.enabled && game.customButton.link) {
+  if (game.customButton.enabled && game.customButton.link) {
     schema["sameAs"] = [game.customButton.link];
   }
 
-  if (game.hasVideo) {
+  // Vidéo locale en priorité ; à défaut, l'embed YouTube.
+  const embedUrl = game.youtubeUrl ? getYoutubeEmbedUrl(game.youtubeUrl) : null;
+  const videoSource = game.hasVideo
+    ? { "contentUrl": absoluteUrl(`${game.contentFolder}/video.webm`) }
+    : embedUrl && { "embedUrl": embedUrl };
+
+  if (videoSource) {
     schema["video"] = {
       "@type": "VideoObject",
       "name": `${game.title} - Gameplay`,
       "description": `Vidéo de gameplay du jeu ${game.title}`,
-      "contentUrl": `${SITE_URL}${game.contentFolder}/video.webm`,
-      "thumbnailUrl": images.main,
-      "uploadDate": `${game.year}-01-01`
-    };
-  } else if (game.youtubeUrl && getYoutubeEmbedUrl(game.youtubeUrl)) {
-    schema["video"] = {
-      "@type": "VideoObject",
-      "name": `${game.title} - Gameplay`,
-      "description": `Vidéo de gameplay du jeu ${game.title}`,
-      "embedUrl": getYoutubeEmbedUrl(game.youtubeUrl),
+      ...videoSource,
       "thumbnailUrl": images.main,
       "uploadDate": `${game.year}-01-01`
     };

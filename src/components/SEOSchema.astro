@@ -1,14 +1,14 @@
 ---
-import { HOME_PATH, gamePath, absoluteUrl } from '@/lib/urls';
-import { SITE_URL } from '@/constants/site';
+import { HOME_PATH, absoluteUrl } from '@/lib/urls';
+import { createItemListSchema } from '@/lib/schemas';
 import JsonLd from './JsonLd.astro';
 import type { JsonLdSchema } from '@/types/game';
 
 interface Props {
-  games?: Array<{ title: string }>;
+  games: Array<{ title: string }>;
 }
 
-const { games = [] } = Astro.props;
+const { games } = Astro.props;
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -17,8 +17,8 @@ const organizationSchema = {
   alternateName: 'Ludhic',
   description: "Association regroupant les étudiants et anciens étudiants du Master Humanités et Industries Créatives (HIC), spécialisée dans la création de jeux vidéo et contenus numériques.",
   url: absoluteUrl(HOME_PATH),
-  logo: `${SITE_URL}/images/logo.png`,
-  image: `${SITE_URL}/images/logo.png`,
+  logo: absoluteUrl('/images/logo.png'),
+  image: absoluteUrl('/images/logo.png'),
   foundingDate: '2023',
   address: {
     '@type': 'PostalAddress',
@@ -60,19 +60,10 @@ const websiteSchema = {
   keywords: 'jeux vidéo, étudiants, Master HIC, portfolio, association, création numérique',
 };
 
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
+const itemListSchema = createItemListSchema(games, {
   name: 'Portfolio Ludhic - Jeux Étudiants',
   description: 'Collection de jeux vidéo créés par les étudiants du Master Humanités et Industries Créatives',
-  numberOfItems: games.length,
-  itemListElement: games.map((game, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: game.title,
-    url: absoluteUrl(gamePath(game.title)),
-  })),
-};
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',

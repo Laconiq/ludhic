@@ -2,7 +2,6 @@ import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';
 import { games } from '@/lib/games';
 import { HOME_PATH, GAMES_PATH, gamePath, yearPath, absoluteUrl } from '@/lib/urls';
-import { SITE_URL } from '@/constants/site';
 import { getAvailableYears } from '@/lib/filters';
 import { getMainImageUrl, getLogoUrl } from '@/lib/images';
 import { resolveGameImage } from '@/lib/assetImages';
@@ -26,8 +25,8 @@ export const GET: APIRoute = async () => {
         getImage({ src: resolveGameImage(getLogoUrl(game.contentFolder)), width: 512, format: 'webp' }),
       ]);
       return urlEntry(absoluteUrl(gamePath(game.title)), 'monthly', 0.9, [
-        `${SITE_URL}${main.src}`,
-        `${SITE_URL}${logo.src}`,
+        absoluteUrl(main.src),
+        absoluteUrl(logo.src),
       ]);
     })
   );
