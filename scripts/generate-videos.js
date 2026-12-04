@@ -147,23 +147,6 @@ function main() {
   }
 
   console.log(`\n🎯 Génération terminée ! ${successCount}/${NUM_VIDEOS} vidéos créées avec succès`);
-  
-  // Créer le fichier de métadonnées
-  const metadata = {
-    generatedAt: new Date().toISOString(),
-    totalVideos: successCount,
-    clipDuration: CLIP_DURATION,
-    resolution: `${WIDTH}x${HEIGHT}`,
-    totalGames: videos.length,
-    videos: videos.map(v => ({
-      title: v.title,
-      path: v.path,
-      duration: v.duration
-    }))
-  };
-  
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'metadata.json'), JSON.stringify(metadata, null, 2));
-  console.log('📝 Fichier de métadonnées créé');
 }
 
 main(); 
