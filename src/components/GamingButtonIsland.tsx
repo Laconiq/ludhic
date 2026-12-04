@@ -1,6 +1,6 @@
-import type { ComponentChildren, JSX } from 'preact';
+import type { ButtonHTMLAttributes, ComponentChildren } from 'preact';
 
-type ButtonOnlyProps = JSX.HTMLAttributes<HTMLButtonElement> & {
+type ButtonOnlyProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   href?: undefined;
   external?: never;
 };
@@ -46,7 +46,7 @@ export default function GamingButton({ href, external, size, className = '', chi
   }
 
   return (
-    <button class={classes} {...(props as JSX.HTMLAttributes<HTMLButtonElement>)}>
+    <button class={classes} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}>
       {children}
     </button>
   );
