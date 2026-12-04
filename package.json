@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "validate-games": "tsx scripts/validate-games.ts",
-    "build": "tsx scripts/validate-games.ts && astro build",
+    "build": "pnpm validate-games && astro build",
     "start": "astro preview",
     "lint": "eslint .",
     "type-check": "astro check",
