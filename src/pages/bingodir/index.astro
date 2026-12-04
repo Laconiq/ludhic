@@ -1,14 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-// La fonctionnalité est désactivée côté serveur depuis src/app/api/bingodir/state.ts
-// (BINGODIR_DISABLED = true, pour limiter la charge serveur) : les routes API
-// répondent déjà 503 sur le site actuel. Le composant React d'origine (475
-// lignes : grille de bingo, chat, SSE temps réel) n'est donc pas porté ici —
-// ce serait porter une fonctionnalité éteinte. S'il est un jour réactivé, le
-// code source reste disponible dans l'historique git de l'app Next et
-// nécessitera un adapter SSR (@astrojs/node, route en `prerender = false`)
-// puisque le SSE exige un serveur, pas une génération statique.
+// Le bingo temps réel (grille, chat, SSE) était déjà éteint côté serveur
+// avant la migration vers Astro, pour limiter la charge : il n'a pas été
+// porté. Le composant d'origine reste dans l'historique git ; le réactiver
+// demande un adapter SSR (@astrojs/node, route en `prerender = false`),
+// puisque le SSE exige un serveur et non une génération statique.
 ---
 
 <BaseLayout title="Bingodir" noIndex>

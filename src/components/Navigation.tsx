@@ -70,8 +70,7 @@ export default function Navigation({ logoSrc }: NavigationProps) {
 
   const handleNavClick = (sectionId: string) => {
     // Depuis une page jeu, la section n'existe pas : on rejoint l'ancre de
-    // l'accueil par une navigation complète plutôt que par le routeur client
-    // de Next (qui n'existe plus ici).
+    // l'accueil par une navigation complète.
     if (!scrollToSection(sectionId)) {
       window.location.href = `/#${sectionId}`;
     }

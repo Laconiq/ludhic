@@ -60,11 +60,9 @@ const breadcrumbSchema = createBreadcrumbSchema([
 ]);
 
 // Les URL d'images consommées par les îlots Preact et le JSON-LD sont
-// résolues au build, via le service d'images d'Astro — c'est ce qui
-// remplace l'optimiseur à la volée de Next et son cache runtime. Les
-// chemins de convention (`/games/<slug>/1.webp`) ne pointent plus vers un
-// fichier réel une fois construits : toute URL exposée doit passer par
-// `getImage()`.
+// résolues au build, via le service d'images d'Astro. Les chemins de
+// convention (`/games/<slug>/1.webp`) ne pointent vers aucun fichier réel
+// une fois le site construit : toute URL exposée doit passer par `getImage()`.
 const navLogo = await getImage({ src: (await import('@/assets/images/logo.png')).default, width: 40, height: 40 });
 
 const allImagePaths = getAllImageUrls(game.contentFolder, game.imageCount);

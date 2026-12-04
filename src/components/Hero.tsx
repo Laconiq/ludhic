@@ -20,7 +20,7 @@ export default function Hero({ logoSrc }: HeroProps) {
   // La page est pré-rendue au build : tirer le fond au sort pendant le rendu
   // figerait le HTML sur une seule vidéo. Le tirage se fait donc après
   // montage, directement sur l'élément — `src` n'est volontairement pas posé
-  // dans le JSX (cf. commentaire de la version Next d'origine).
+  // dans le JSX.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;

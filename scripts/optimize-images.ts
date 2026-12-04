@@ -7,12 +7,11 @@
  *
  * - Les logos montaient jusqu'à 6726x4290 alors qu'ils sont affichés au plus
  *   dans ~900 px (bandeau de la page jeu) et souvent dans 64 px (vignette de
- *   carte). Chaque variante non encore en cache obligeait l'optimiseur à
- *   décoder 28,9 mégapixels pour produire une image de 64 px.
+ *   carte). Chaque variante oblige astro:assets à décoder la source entière
+ *   au build : 28,9 mégapixels pour produire une image de 64 px.
  *
- * - Quelques captures dépassaient 700 Ko. L'optimiseur les allège pour le
- *   `srcset`, mais `GameVideo` sert `1.webp` telle quelle en `poster` : la
- *   source brute partait donc sur le réseau.
+ * - Quelques captures dépassaient 700 Ko : autant de poids inutile dans le
+ *   dépôt et de temps de décodage à chaque build.
  *
  * À lancer manuellement après l'ajout d'un jeu : `pnpm optimize-images`.
  * Le script est idempotent, il ignore ce qui est déjà sous les limites.
@@ -24,8 +23,8 @@ import sharp from 'sharp';
 
 const GAMES_DIR = 'src/assets/games';
 
-// Au-delà, on ne fait que payer du décodage : aucune variante servie ne dépasse
-// 1080 px (cf. `images.deviceSizes` dans next.config.ts).
+// Au-delà, on ne fait que payer du décodage : aucune variante de logo servie
+// ne dépasse 900 px (cf. GameHero.astro).
 const MAX_LOGO_DIMENSION = 1024;
 
 // Les captures restent en 1920 (elles alimentent le carrousel), on ne ré-encode
