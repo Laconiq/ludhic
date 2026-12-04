@@ -53,7 +53,8 @@ src/
 │   ├── GameCard.astro / GameCardIsland.tsx     # statique (RelatedGames, year) vs. dynamique (GameGrid filtré)
 │   ├── GamingButton.astro / GamingButtonIsland.tsx
 │   ├── GenreBadge.astro / GenreBadgeIsland.tsx
-│   ├── Navigation.tsx, Hero.tsx, FAQ.tsx, Footer.tsx, Modal.tsx, CGUModal.tsx, PrivacyModal.tsx
+│   ├── Navigation.astro / NavigationIsland.tsx # l'enveloppe .astro résout le logo, l'îlot gère le menu
+│   ├── Hero.tsx, FAQ.tsx, Footer.tsx, Modal.tsx, CGUModal.tsx, PrivacyModal.tsx
 │   ├── FilterBar.tsx, GameGrid.tsx, ImageCarousel.tsx, GameVideo.tsx
 │   ├── GameHero.astro, GameCredits.astro, RelatedGames.astro
 │   └── SEOSchema.astro, JsonLd.astro
@@ -71,8 +72,9 @@ src/
 ├── styles/global.css    # Styles globaux + thème gaming + @font-face
 ├── constants/           # SITE_URL, FEATURED_YEAR
 ├── data/                # games.json
-├── lib/                 # slug, images (chemins), assetImages (résolution astro:assets),
-│                         # gameImages (pré-résolution pour les îlots), schemas, filters, genres
+├── lib/                 # games (catalogue typé), slug, urls, images (chemins), assetImages (résolution astro:assets),
+│                         # gameImages (pré-résolution pour les îlots), ui (classes partagées .astro/îlot),
+│                         # schemas, filters, genres, relatedGames, text, scroll
 ├── types/                # GameData, Credit, JsonLdSchema
 └── assets/
     ├── games/            # captures + logos de chaque jeu (traités par astro:assets au build)
