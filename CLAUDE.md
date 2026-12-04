@@ -18,6 +18,14 @@ pnpm generate-videos  # Generate background videos from game videos (requires FF
 pnpm optimize-images  # Normalize oversized game images in src/assets/games/ (requires sharp, already a devDependency)
 ```
 
+## Git Workflow
+
+- **One long-lived branch: `main`.** There is no `dev` branch anymore. Every push to `main` deploys to production (see Deployment).
+- **Every change goes through a short-lived working branch** cut from `origin/main` (`feat/...`, `fix/...`, `docs/...`), with a PR opened against `main`.
+- **Merging is a fast-forward only**: rebase the branch on `origin/main` if `main` has moved, then advance `main` onto the PR's exact commits with `git push origin <sha>:main`. No merge commit, no squash, and never GitHub's "Rebase and merge" button (it rewrites the SHAs).
+- **Delete the working branch after the merge**, on the remote and locally.
+- The `main-lineaire` ruleset on GitHub enforces this: `main` rejects merge commits, force pushes and deletion.
+
 ## Architecture
 
 ### Data Flow
