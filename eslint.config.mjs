@@ -5,5 +5,5 @@ import tseslint from 'typescript-eslint';
 export default defineConfig([
   ...tseslint.configs.recommended,
   ...eslintPluginAstro.configs.recommended,
-  globalIgnores(['dist/**', '.astro/**', 'node_modules/**', 'scripts/**']),
+  globalIgnores(['dist/**', '.astro/**', 'node_modules/**']),
 ]);
