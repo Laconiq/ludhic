@@ -54,7 +54,8 @@ src/
 │   ├── GamingButton.astro / GamingButtonIsland.tsx
 │   ├── GenreBadge.astro / GenreBadgeIsland.tsx
 │   ├── Navigation.astro / NavigationIsland.tsx # l'enveloppe .astro résout le logo, l'îlot gère le menu
-│   ├── Hero.tsx, FAQ.tsx, Footer.tsx, Modal.tsx, CGUModal.tsx, PrivacyModal.tsx
+│   ├── Hero.tsx
+│   ├── FAQ.astro (<details>), Footer.astro, Modal.astro (<dialog>), CGUModal.astro, PrivacyModal.astro
 │   ├── FilterBar.tsx, GameGrid.tsx, ImageCarousel.tsx, GameVideo.tsx
 │   ├── GameHero.astro, GameCredits.astro, RelatedGames.astro
 │   └── SEOSchema.astro, JsonLd.astro
