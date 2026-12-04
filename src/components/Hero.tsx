@@ -1,14 +1,8 @@
 import { useEffect, useRef } from 'preact/hooks';
 import GamingButton from './GamingButtonIsland';
+import { scrollToSection } from '@/lib/scroll';
 
 const BACKGROUND_VIDEO_COUNT = 3;
-
-function scrollToSection(sectionId: string): boolean {
-  const element = document.getElementById(sectionId);
-  if (!element) return false;
-  element.scrollIntoView({ behavior: 'smooth' });
-  return true;
-}
 
 interface HeroProps {
   logoSrc: string;
@@ -37,8 +31,6 @@ export default function Hero({ logoSrc }: HeroProps) {
       // fond reste simplement fixe, ce n'est pas une erreur à remonter.
     });
   }, []);
-
-  const scrollToGames = () => scrollToSection('games');
 
   return (
     <section id="hero" class="h-screen flex items-center justify-center relative overflow-hidden -mt-16">
@@ -80,7 +72,7 @@ export default function Hero({ logoSrc }: HeroProps) {
         <div class="hero-animate-buttons">
           <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <GamingButton
-              onClick={scrollToGames}
+              onClick={() => scrollToSection('games')}
               size="lg"
               className="w-full sm:w-auto min-w-[200px] hover:scale-105"
             >

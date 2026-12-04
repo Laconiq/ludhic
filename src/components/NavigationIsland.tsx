@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'preact/hooks';
+import { scrollToSection } from '@/lib/scroll';
+import { HOME_PATH } from '@/lib/urls';
 
 const NAV_HEIGHT = 120;
 
@@ -14,13 +16,6 @@ const navItemClass = (isActive: boolean) =>
   isActive
     ? 'text-[var(--primary-blue)] [text-shadow:0_0_20px_currentColor]'
     : 'text-[var(--text-primary)]/85 hover:text-[var(--primary-blue)] hover:[text-shadow:0_0_20px_currentColor]';
-
-function scrollToSection(sectionId: string): boolean {
-  const element = document.getElementById(sectionId);
-  if (!element) return false;
-  element.scrollIntoView({ behavior: 'smooth' });
-  return true;
-}
 
 interface NavigationProps {
   logoSrc: string;
@@ -72,7 +67,7 @@ export default function Navigation({ logoSrc }: NavigationProps) {
     // Depuis une page jeu, la section n'existe pas : on rejoint l'ancre de
     // l'accueil par une navigation complète.
     if (!scrollToSection(sectionId)) {
-      window.location.href = `/#${sectionId}`;
+      window.location.href = `${HOME_PATH}#${sectionId}`;
     }
     setIsMobileMenuOpen(false);
   };
@@ -83,7 +78,7 @@ export default function Navigation({ logoSrc }: NavigationProps) {
     }`}>
       <div class="max-w-7xl mx-auto px-4">
         <div class="flex items-center justify-between">
-          <a href="/" class="flex items-center space-x-3 cursor-pointer hover:scale-105 transition-transform duration-200">
+          <a href={HOME_PATH} class="flex items-center space-x-3 cursor-pointer hover:scale-105 transition-transform duration-200">
             <div class="relative w-10 h-10">
               <img src={logoSrc} alt="Ludhic Logo" width={40} height={40} class="w-full h-full object-contain" />
             </div>

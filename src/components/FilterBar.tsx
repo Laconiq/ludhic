@@ -3,13 +3,7 @@ import { ALL_GENRES } from '@/lib/genres';
 import type { GameData } from '@/types/game';
 import { type GameFilters, getAvailableYears } from '@/lib/filters';
 import GamingButton from './GamingButtonIsland';
-
-function scrollToSection(sectionId: string): boolean {
-  const element = document.getElementById(sectionId);
-  if (!element) return false;
-  element.scrollIntoView({ behavior: 'smooth' });
-  return true;
-}
+import { scrollToSection } from '@/lib/scroll';
 
 interface FilterBarProps {
   games: GameData[];
