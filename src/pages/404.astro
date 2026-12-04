@@ -1,15 +1,12 @@
 ---
-import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Navigation from '@/components/Navigation';
+import Navigation from '@/components/Navigation.astro';
 import GamingButton from '@/components/GamingButton.astro';
-
-const logo = await import('@/assets/images/logo.png');
-const navLogo = await getImage({ src: logo.default, width: 40, height: 40 });
+import { HOME_PATH } from '@/lib/urls';
 ---
 
 <BaseLayout title="Page introuvable" noIndex>
-  <Navigation client:load logoSrc={navLogo.src} />
+  <Navigation />
 
   <main class="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center px-4 pt-20">
     <div class="text-center max-w-md">
@@ -26,7 +23,7 @@ const navLogo = await getImage({ src: logo.default, width: 40, height: 40 });
       </p>
 
       <div class="space-y-4">
-        <GamingButton href="/" size="md" class="block w-fit mx-auto">
+        <GamingButton href={HOME_PATH} size="md" class="block w-fit mx-auto">
           🚪 RETOUR À LA RÉALITÉ
         </GamingButton>
 

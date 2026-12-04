@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Navigation from '@/components/Navigation';
+import Navigation from '@/components/Navigation.astro';
 import GameHero from '@/components/GameHero.astro';
 import GamingButton from '@/components/GamingButton.astro';
 import GenreBadge from '@/components/GenreBadge.astro';
@@ -62,8 +62,6 @@ const breadcrumbSchema = createBreadcrumbSchema([
 // résolues au build, via le service d'images d'Astro. Les chemins de
 // convention (`/games/<slug>/1.webp`) ne pointent vers aucun fichier réel
 // une fois le site construit : toute URL exposée doit passer par `getImage()`.
-const navLogo = await getImage({ src: (await import('@/assets/images/logo.png')).default, width: 40, height: 40 });
-
 const allImagePaths = getAllImageUrls(game.contentFolder, game.imageCount);
 const carouselImages = await Promise.all(
   allImagePaths.map(async (path) => {
@@ -101,7 +99,7 @@ const gameSchema = createVideoGameSchema(game, {
 >
   <JsonLd schema={[gameSchema, breadcrumbSchema]} />
   <div class="min-h-screen bg-[var(--bg-primary)] flex flex-col">
-    <Navigation client:load logoSrc={navLogo.src} />
+    <Navigation />
 
     <main class="flex flex-col w-full">
     <GameHero title={game.title} contentFolder={game.contentFolder} />

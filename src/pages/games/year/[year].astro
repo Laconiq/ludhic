@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Navigation from '@/components/Navigation';
+import Navigation from '@/components/Navigation.astro';
 import Footer from '@/components/Footer';
 import GameCard from '@/components/GameCard.astro';
 import JsonLd from '@/components/JsonLd.astro';
@@ -24,9 +24,6 @@ export async function getStaticPaths() {
 const { year: yearParam } = Astro.params;
 const year = parseInt(yearParam!, 10);
 const gamesOfYear = getGamesOfYear(year);
-
-const logo = await import('@/assets/images/logo.png');
-const navLogo = await getImage({ src: logo.default, width: 40, height: 40 });
 
 const backgroundImages = await Promise.all(
   gamesOfYear.map((game) => getImage({ src: resolveGameImage(getMainImageUrl(game.contentFolder)), width: 320, quality: 50, format: 'webp' }))
@@ -67,7 +64,7 @@ const itemListSchema = createItemListSchema(gamesOfYear, { name: `Jeux étudiant
 >
   <JsonLd schema={[breadcrumbSchema, itemListSchema]} />
   <div class="min-h-screen bg-[var(--bg-primary)] flex flex-col">
-    <Navigation client:load logoSrc={navLogo.src} />
+    <Navigation />
     <main class="flex flex-col w-full">
     <section class="relative w-full py-16 md:py-24 bg-[var(--bg-primary)] mb-0 overflow-hidden">
       <div class="absolute inset-0 w-full h-full flex">

@@ -1,25 +1,24 @@
 ---
 import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Navigation from '@/components/Navigation';
+import Navigation from '@/components/Navigation.astro';
 import Hero from '@/components/Hero';
 import GameGrid from '@/components/GameGrid';
 import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
 import SEOSchema from '@/components/SEOSchema.astro';
+import logo from '@/assets/images/logo.png';
 import { games } from '@/lib/games';
 import { withResolvedImages } from '@/lib/gameImages';
 
-const logo = await import('@/assets/images/logo.png');
-const navLogo = await getImage({ src: logo.default, width: 40, height: 40 });
-const heroLogo = await getImage({ src: logo.default, width: 128, height: 128 });
+const heroLogo = await getImage({ src: logo, width: 128, height: 128 });
 
 const gamesWithImages = await withResolvedImages(games);
 ---
 
 <BaseLayout>
   <SEOSchema games={games} />
-  <Navigation client:load logoSrc={navLogo.src} />
+  <Navigation />
   <main>
     <Hero client:load logoSrc={heroLogo.src} />
     <GameGrid client:visible games={gamesWithImages} />

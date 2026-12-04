@@ -1,0 +1,11 @@
+---
+import { getImage } from 'astro:assets';
+import logo from '@/assets/images/logo.png';
+import NavigationIsland from '@/components/NavigationIsland';
+
+// astro:assets ne tourne qu'au build : le logo est résolu ici, une fois pour
+// toutes les pages, et l'îlot ne reçoit que son URL.
+const navLogo = await getImage({ src: logo, width: 40, height: 40 });
+---
+
+<NavigationIsland client:load logoSrc={navLogo.src} />
