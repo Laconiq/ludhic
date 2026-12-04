@@ -4,8 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Navigation from '@/components/Navigation.astro';
 import Hero from '@/components/Hero';
 import GameGrid from '@/components/GameGrid';
-import FAQ from '@/components/FAQ';
-import Footer from '@/components/Footer';
+import FAQ from '@/components/FAQ.astro';
+import Footer from '@/components/Footer.astro';
 import SEOSchema from '@/components/SEOSchema.astro';
 import logo from '@/assets/images/logo.png';
 import { games } from '@/lib/games';
@@ -22,7 +22,7 @@ const gamesWithImages = await withResolvedImages(games);
   <main>
     <Hero client:load logoSrc={heroLogo.src} />
     <GameGrid client:visible games={gamesWithImages} />
-    <FAQ client:visible />
+    <FAQ />
   </main>
-  <Footer client:visible />
+  <Footer />
 </BaseLayout>

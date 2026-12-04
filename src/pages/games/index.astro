@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Navigation from '@/components/Navigation.astro';
 import GameGrid from '@/components/GameGrid';
-import Footer from '@/components/Footer';
+import Footer from '@/components/Footer.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import { games } from '@/lib/games';
 import { HOME_PATH, GAMES_PATH, absoluteUrl } from '@/lib/urls';
@@ -30,5 +30,5 @@ const itemListSchema = createItemListSchema(games, { name: 'Tous les jeux étudi
   <main class="pt-16">
     <GameGrid client:load games={gamesWithImages} showAllByDefault headingLevel="h1" />
   </main>
-  <Footer client:visible />
+  <Footer />
 </BaseLayout>

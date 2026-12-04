@@ -10,7 +10,7 @@ import ImageCarousel from '@/components/ImageCarousel';
 import GameVideo from '@/components/GameVideo';
 import GameCredits from '@/components/GameCredits.astro';
 import RelatedGames from '@/components/RelatedGames.astro';
-import Footer from '@/components/Footer';
+import Footer from '@/components/Footer.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import { games } from '@/lib/games';
 import { createSlug } from '@/lib/slug';
@@ -152,6 +152,6 @@ const gameSchema = createVideoGameSchema(game, {
 
     <RelatedGames games={relatedGames} />
     </main>
-    <Footer client:visible />
+    <Footer />
   </div>
 </BaseLayout>

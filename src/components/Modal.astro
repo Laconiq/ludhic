@@ -1,0 +1,40 @@
+---
+// Modale sur <dialog> natif : piège à focus, touche Échap, retour du focus
+// sur le bouton d'origine et arrière-plan inerte sont fournis par le
+// navigateur. L'ouverture se fait par `showModal()` (script de Footer.astro),
+// la fermeture par le <form method="dialog">, sans JS.
+interface Props {
+  id: string;
+  title: string;
+  closeLabel: string;
+}
+
+const { id, title, closeLabel } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog
+  id={id}
+  aria-labelledby={titleId}
+  class="site-modal m-auto w-[calc(100%-2rem)] max-w-4xl max-h-[90vh] overflow-hidden p-0 bg-[var(--bg-primary)] text-[var(--text-primary)] rounded-xl border border-[var(--border-primary)] shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+>
+  <div class="flex items-center justify-between p-6 border-b border-[var(--border-primary)]">
+    <h2 id={titleId} class="text-2xl font-gaming text-cyan-400">{title}</h2>
+    <form method="dialog">
+      <button
+        aria-label={closeLabel}
+        class="text-white/60 hover:text-white transition-colors p-2 rounded-lg hover:bg-[var(--bg-tertiary)] cursor-pointer"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="p-6 overflow-y-auto overscroll-contain max-h-[calc(90vh-140px)]">
+    <div class="text-white/80 space-y-6">
+      <slot />
+    </div>
+  </div>
+</dialog>

@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Navigation from '@/components/Navigation.astro';
-import Footer from '@/components/Footer';
+import Footer from '@/components/Footer.astro';
 import GameCard from '@/components/GameCard.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import { games } from '@/lib/games';
@@ -103,6 +103,6 @@ const itemListSchema = createItemListSchema(gamesOfYear, { name: `Jeux étudiant
       </div>
     </div>
     </main>
-    <Footer client:visible />
+    <Footer />
   </div>
 </BaseLayout>
