@@ -85,6 +85,7 @@ Self-hosted on VPS via Dokploy. GitHub Actions auto-deploys on push to `main`: b
 - **CSS variables**: Gaming theme defined in `src/styles/global.css` (`--bg-primary`, `--bg-secondary`, `--bg-tertiary`, `--primary-blue`, `--text-primary`, `--border-primary`, `--shadow-glow`, `--shadow-dark`)
 - **Fonts**: Plus Jakarta Sans (body) + PixelifySans (gaming headers, via `.font-gaming` class) — loaded via `@font-face` in `global.css` pointing at `public/fonts/*.woff2`, no Google Fonts, no `next/font` equivalent needed
 - **Related games**: On each game page, 4 related games are computed server-side (`getRelatedGames()`, scored by shared year + genres) and rendered via the static `RelatedGames.astro` → `GameCard.astro` (no JS)
+- **FAQ**: `src/data/faq.ts` is the single source — `FAQ.astro` renders it and `SEOSchema.astro` builds the `FAQPage` JSON-LD from it (`createFaqSchema()`), so the markup always matches the visible questions. Answers are plain text and must stay timeless (no game counts or years).
 - **Dynamic robots/sitemap**: `src/pages/robots.txt.ts` and `src/pages/sitemap.xml.ts` are Astro API routes (prerendered to static files at build, same as Next's route handlers were). robots.txt deliberately allows everything, `/_astro/` included (CSS, JS and every processed image live there)
 - **Social previews**: `BaseLayout`'s `ogImage` prop takes `{ src, width, height, alt }` (build it with `createOgImage()`); the Twitter card type follows the ratio (square logo → `summary`)
 

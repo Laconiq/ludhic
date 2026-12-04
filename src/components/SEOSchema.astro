@@ -1,6 +1,7 @@
 ---
 import { HOME_PATH, absoluteUrl } from '@/lib/urls';
-import { createItemListSchema } from '@/lib/schemas';
+import { createFaqSchema, createItemListSchema } from '@/lib/schemas';
+import { FAQ_ITEMS } from '@/data/faq';
 import JsonLd from './JsonLd.astro';
 import type { JsonLdSchema } from '@/types/game';
 
@@ -65,36 +66,7 @@ const itemListSchema = createItemListSchema(games, {
   description: 'Collection de jeux vidéo créés par les étudiants du Master Humanités et Industries Créatives',
 });
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: "Qu'est-ce que Ludhic ?",
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Ludhic est une association regroupant les étudiants et anciens étudiants du Master Humanités et Industries Créatives (HIC), spécialisée dans la création de jeux vidéo et contenus numériques.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Quels types de jeux sont présentés ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Le portfolio présente une variété de jeux créés par les étudiants : jeux d'action, d'aventure, narratifs, VR, plateformes, et bien d'autres genres.",
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Comment accéder aux jeux ?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: "Vous pouvez explorer les jeux directement sur le site, voir les captures d'écran, et pour certains jeux, les télécharger via les liens fournis.",
-      },
-    },
-  ],
-};
+const faqSchema = createFaqSchema(FAQ_ITEMS);
 
 const allSchemas: JsonLdSchema[] = [organizationSchema, websiteSchema, itemListSchema, faqSchema];
 ---

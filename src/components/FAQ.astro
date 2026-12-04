@@ -1,20 +1,8 @@
 ---
+import { FAQ_ITEMS } from '@/data/faq';
+
 // Accordéon natif : <details name="faq"> ne laisse qu'une question ouverte à
 // la fois et gère clavier et lecteurs d'écran sans une ligne de JS.
-const faqData = [
-  {
-    question: "Qu'est-ce que le Master HIC ?",
-    answer: "Le Master Humanités et Industries Créatives (HIC) forme à la création, la production et la commercialisation de contenus créatifs pour de nouveaux usages numériques.",
-  },
-  {
-    question: "Qui peut rejoindre l'association Ludhic ?",
-    answer: "Tous les étudiants et anciens étudiants du Master HIC (anciennement MAJE) peuvent rejoindre l'association en contactant les membres du bureau à l'adresse email suivante : ludhic.association@gmail.com.",
-  },
-  {
-    question: 'Comment ajouter ou modifier un jeu présent sur le site ?',
-    answer: "Pour ajouter ou modifier un jeu, il suffit de contacter par email, ludhic.association@gmail.com, ou par Discord un des membres du bureau de l'association. Après cela, elle vous mettra en lien avec une personne s'occupant de l'administration du site.",
-  },
-];
 ---
 
 <section id="faq" class="py-20 px-4 bg-[var(--bg-primary)]">
@@ -29,7 +17,7 @@ const faqData = [
     </div>
 
     <div class="space-y-6">
-      {faqData.map((item) => (
+      {FAQ_ITEMS.map((item) => (
         <div class="fade-in-view">
           <details name="faq" class="faq-item gaming-card overflow-hidden group">
             <summary class="list-none [&::-webkit-details-marker]:hidden w-full text-left p-6 flex justify-between items-center hover:bg-[var(--bg-tertiary)]/50 transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]">

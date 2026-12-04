@@ -1,5 +1,6 @@
 import { absoluteUrl, gamePath } from '@/lib/urls';
 import { getYoutubeEmbedUrl } from '@/lib/youtube';
+import type { FaqItem } from '@/data/faq';
 import type { GameData, JsonLdSchema } from '@/types/game';
 
 interface BreadcrumbItem {
@@ -37,6 +38,21 @@ export function createItemListSchema(games: Array<{ title: string }>, { name, de
       "position": index + 1,
       "name": game.title,
       "url": absoluteUrl(gamePath(game.title))
+    }))
+  };
+}
+
+export function createFaqSchema(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": items.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
     }))
   };
 }
